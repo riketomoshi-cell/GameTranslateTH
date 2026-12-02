@@ -48,6 +48,10 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Fix ML Kit import
+        run: |
+          sed -i '/^import com.google.mlkit.vision.text.latin.TextRecognizerOptions$/a import com.google.mlkit.common.model.DownloadConditions' source/app/src/main/java/com/example/gametranslateth/GameTranslateService.kt
+
       - name: Build APK
         run: gradle -p source assembleDebug
 
